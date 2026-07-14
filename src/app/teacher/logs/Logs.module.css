@@ -1,0 +1,8 @@
+.pageContainer { display: flex; flex-direction: column; }
+.content { padding: 48px; display: flex; flex-direction: column; }
+.tabs { display: flex; gap: 32px; border-bottom: 1px solid var(--border-light); margin-bottom: 24px; }
+.tab { font-size: 10px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding-bottom: 8px; border-bottom: 2px solid transparent; cursor: pointer; }
+.tab:hover { color: var(--text-secondary); }
+.activeTab { color: var(--text-primary); border-bottom: 2px solid var(--color-primary); }
+.actionBtn { font-size: 10px; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; }
+.primaryBtn { background-color: var(--color-primary); color: white; padding: 10px 16px; border-radius: 2px; font-weight: 500; font-size: 14px; border: none; cursor: pointer; }

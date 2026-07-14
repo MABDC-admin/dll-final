@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String      @id @default(uuid())
+  name      String
+  email     String      @unique
+  password  String
+  role      String      // "PRINCIPAL" or "TEACHER"
+  subject   String?     // For teachers
+  grade     String?     // For teachers
+  
+  logs      LessonLog[]
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model LessonLog {
+  id           String      @id @default(uuid())
+  weekOf       String      // e.g., "2026-07-14"
+  quarter      String?     // e.g., "Q1"
+  status       String      @default("DRAFT") // DRAFT, SUBMITTED, APPROVED, REJECTED
+  feedback     String?
+  
+  teacherId    String
+  teacher      User        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  
+  days         LessonDay[]
+
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+model LessonDay {
+  id                String    @id @default(uuid())
+  dayOfWeek         String    // "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"
+  objectives        String?
+  content           String?
+  learningResources String?
+  procedures        String?
+  remarks           String?
+
+  lessonLogId       String
+  lessonLog         LessonLog @relation(fields: [lessonLogId], references: [id], onDelete: Cascade)
+}

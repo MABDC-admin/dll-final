@@ -1,0 +1,118 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.chartsRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.chartSection {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chartTitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.chartPlaceholder {
+  flex: 1;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.barChart {
+  width: 100%;
+  height: 200px;
+  border-bottom: 1px dashed var(--border-light);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.bar {
+  width: 120px;
+  background-color: var(--color-primary);
+}
+
+.barLabel {
+  position: absolute;
+  bottom: -24px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.donutChart {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--color-accent) 0% 50%, var(--color-primary) 50% 100%);
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.donutChart::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background-color: var(--bg-surface);
+  border-radius: 50%;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+}
+
+.legendItem {
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendColor {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.statsRow {
+  display: flex;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-surface);
+}
+
+.statsRow > div {
+  border: none;
+  border-right: 1px solid var(--border-light);
+}
+
+.statsRow > div:last-child {
+  border-right: none;
+}

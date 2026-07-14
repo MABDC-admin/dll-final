@@ -1,0 +1,24 @@
+.badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+}
+
+.approved {
+  background-color: var(--status-approved-bg);
+  color: var(--status-approved-text);
+}
+
+.draft {
+  background-color: var(--status-draft-bg);
+  color: var(--status-draft-text);
+}
+
+.rejected {
+  background-color: #fde8e8;
+  color: #9b1c1c;
+}

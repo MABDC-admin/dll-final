@@ -1,0 +1,87 @@
+:root {
+  --font-serif: var(--font-lora), "Times New Roman", Times, serif;
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+
+  /* Colors */
+  --bg-body: #fbfbfb;
+  --bg-surface: #ffffff;
+  --color-primary: #1a362d; /* Forest Green */
+  --color-accent: #d27255;  /* Terracotta */
+  
+  --text-primary: #171717;
+  --text-secondary: #525252;
+  --text-muted: #a3a3a3;
+  
+  --border-light: #e5e5e5;
+  --border-focus: #1a362d;
+
+  /* Status Colors */
+  --status-approved-bg: #e0f2eb;
+  --status-approved-text: #1a503e;
+  --status-draft-bg: #e5e5e5;
+  --status-draft-text: #525252;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Global utility classes that simulate the clean ledger style */
+.ledger-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.ledger-sidebar {
+  width: 260px;
+  background-color: var(--bg-surface);
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .ledger-container {
+    flex-direction: column;
+  }
+}

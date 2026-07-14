@@ -1,0 +1,40 @@
+.pageContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+}
+
+.primaryBtn {
+  background-color: var(--color-primary);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 2px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.primaryBtn:hover {
+  opacity: 0.9;
+}
+
+.actionBtn {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.actionBtn:hover {
+  color: #9b1c1c;
+}
